@@ -1,26 +1,23 @@
-# End-to-End E-Commerce Data Engineering Project
-
 ## Project Overview
 
 This project implements an end-to-end E-Commerce Data Engineering solution using AWS S3, Databricks, PySpark, SQL, and Delta Lake.
 
 The project follows the Medallion Architecture (Bronze, Silver, and Gold) to transform raw e-commerce data into analytics-ready datasets. It includes full-load and incremental-load pipelines, workflow orchestration, dimensional data modeling, and interactive sales dashboards.
 
-## Technologies Used
 
-- AWS S3
-- Azure-independent Databricks Lakehouse
-- Apache Spark
-- PySpark
-- Python
-- SQL
-- Delta Lake
-- Unity Catalog
-- Databricks Jobs and Pipelines
-- Databricks SQL Dashboards
-- Git and GitHub
+## 🛠️ Technologies Used
 
-## Project Architecture
+![AWS S3](https://img.shields.io/badge/AWS_S3-FF9900?style=for-the-badge&logo=amazons3&logoColor=white)
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-00758F?style=for-the-badge)
+![Delta Lake](https://img.shields.io/badge/Delta_Lake-008BCB?style=for-the-badge)
+![Unity Catalog](https://img.shields.io/badge/Unity_Catalog-6941C6?style=for-the-badge)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-24292E?style=for-the-badge&logo=github&logoColor=white)
+
+## 🏗️ Project Architecture
 
 ```mermaid
 flowchart TD
@@ -35,6 +32,16 @@ flowchart TD
     I -.-> C
     I -.-> D
     I -.-> E
+
+    style A fill:#FF9900,stroke:#CC7700,color:#172232
+    style B fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
+    style C fill:#B87333,stroke:#8B4513,color:#FFFFFF
+    style D fill:#CBD5E1,stroke:#64748B,color:#000000
+    style E fill:#FFD700,stroke:#DAA520,color:#000000
+    style F fill:#7C3AED,stroke:#5B21B6,color:#FFFFFF
+    style G fill:#059669,stroke:#047857,color:#FFFFFF
+    style H fill:#475569,stroke:#334155,color:#FFFFFF
+    style I fill:#FF3621,stroke:#CC2919,color:#FFFFFF
 ```
 
 ## Source Datasets
@@ -104,6 +111,17 @@ Gold Tables:
 - gld_dim_date
 - gld_fact_order_items
 
+```mermaid
+flowchart LR
+    A[(Bronze - Raw Data)] --> B[(Silver - Cleaned Data)]
+    B --> C[(Gold - Business Data)]
+
+    style A fill:#B87333,stroke:#8B4513,color:#FFFFFF
+    style B fill:#CBD5E1,stroke:#64748B,color:#000000
+    style C fill:#FFD700,stroke:#DAA520,color:#000000
+```
+
+
 ## Data Pipelines
 
 ### Full Load Pipeline
@@ -111,11 +129,20 @@ Gold Tables:
 Processes the initial historical datasets from AWS S3 through the Medallion Architecture.
 
 ```mermaid
-flowchart LR
-    A[S3 Connection] --> B[Pre-Raw]
-    B --> C[Bronze]
-    C --> D[Silver]
-    D --> E[Gold]
+flowchart TD
+    A[AWS S3 - Full Load CSV Files]
+    B[s3_connection - Raw Data Ingestion]
+    C[ecom_dim_fact - Ecomm_Pipeline]
+    D[Gold Layer - Fact and Dimension Tables]
+
+    A --> B
+    B --> C
+    C --> D
+
+    style A fill:#FF9900,stroke:#CC7700,color:#000000
+    style B fill:#2563EB,stroke:#1D4ED8,color:#FFFFFF
+    style C fill:#FF3621,stroke:#CC2919,color:#FFFFFF
+    style D fill:#FFD700,stroke:#DAA520,color:#000000
 ```
 
 ### Incremental Load Pipeline
@@ -124,9 +151,14 @@ Designed to process newly arriving transactional files without reprocessing the 
 
 ```mermaid
 flowchart LR
-    A[S3 Connection] --> B[Incremental Fact Bronze]
-    B --> C[Incremental Fact Silver]
-    C --> D[Incremental Fact Gold]
+    A[AWS S3 - New Files] --> B[Incremental Bronze]
+    B --> C[Incremental Silver]
+    C --> D[Incremental Gold]
+
+    style A fill:#FF9900,color:#000000
+    style B fill:#B87333,color:#FFFFFF
+    style C fill:#CBD5E1,color:#000000
+    style D fill:#FFD700,color:#000000
 ```
 
 ## Workflow Orchestration
@@ -212,6 +244,24 @@ Databricks SQL Dashboards provide insights into:
 - CI/CD integration
 - Enhanced incremental processing
 - Advanced business analytics
+
+## Project Screenshots
+
+### Full Load Pipeline
+
+![Full Load Pipeline](screenshots/full_load_pipeline.png)
+
+### Incremental Load Pipeline
+
+![Incremental Pipeline](screenshots/incremental_pipeline.png)
+
+### Monthly Sales Dashboard
+
+![Monthly Sales Report](screenshots/Monthly_sales_report.png)
+
+### Monthly Sales by Channel
+
+![Channel Sales](screenshots/Monthly_sales_report%282%29.png)
 
 ## Author
 
