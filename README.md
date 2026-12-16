@@ -1,2 +1,2 @@
-# ecommerce-data-engineering-databricks-project
+# Ecommerce-Data-Engineering-Databricks-Project
 End-to-end E-Commerce Data Engineering project using AWS S3, Databricks, PySpark, Delta Lake, Medallion Architecture, Full and Incremental Load Pipelines, and SQL Dashboards.
